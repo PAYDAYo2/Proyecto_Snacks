@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+__MACOSX/
+npm-debug.log*
+src/public/img/productos/*
+src/public/img/eventos/*
+src/public/img/personal/*
+!src/public/img/*/.gitkeep

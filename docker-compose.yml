@@ -1,0 +1,56 @@
+services:
+  mysql:
+    image: mysql:9.0
+    container_name: snacks_mysql
+    # Con el binlog activo, el usuario de la app no podria crear las funciones y triggers de bd.sql
+    command: --log-bin-trust-function-creators=1
+    environment:
+      TZ: America/Mexico_City
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Falta MYSQL_ROOT_PASSWORD en .env (copia .env.example)}
+      MYSQL_DATABASE: ${DB_DATABASE:-snacks}
+      MYSQL_USER: ${DB_USER:?Falta DB_USER en .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD en .env}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./src/database/bd.sql:/docker-entrypoint-initdb.d/bd.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: snacks_phpmyadmin
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  app:
+    build: .
+    container_name: snacks_app
+    volumes:
+      - .:/myapp
+      - /myapp/node_modules
+    command: npx nodemon --legacy-watch src/app.js
+    depends_on:
+      mysql:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      TZ: America/Mexico_City
+    ports:
+      - "3000:3000"
+
+volumes:
+  db_data:

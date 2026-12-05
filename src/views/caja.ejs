@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snacks - Caja</title>
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="/css/panel.css" rel="stylesheet">
+</head>
+<body class="ad">
+    <div class="ad-shell">
+        <%- include('partials/lateral', {user, pantalla: '/caja', area: 'Caja', inicio: '#cobros'}) %>
+        <main class="ad-main">
+            <div class="ad-contenido">
+                <div id="v-vista"><p class="a-vacio">Cargando…</p></div>
+            </div>
+        </main>
+    </div>
+    <script src="/js/comun.js"></script>
+    <script src="/js/panel/comun.js"></script>
+    <script src="/js/caja/comun.js"></script>
+    <script src="/js/caja/pago.js"></script>
+    <script src="/js/caja/calendario.js"></script>
+    <script src="/js/caja/cobros.js"></script>
+    <script src="/js/caja/devoluciones.js"></script>
+    <script src="/js/caja/seguimiento.js"></script>
+    <script src="/js/caja/renta.js"></script>
+    <script src="/js/caja/reservaciones.js"></script>
+    <script src="/js/caja/tracking.js"></script>
+    <script src="/js/caja/principal.js"></script>
+</body>
+</html>

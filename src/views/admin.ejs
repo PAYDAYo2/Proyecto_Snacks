@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snacks - Administración</title>
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="/css/panel.css" rel="stylesheet">
+</head>
+<body class="ad">
+    <div class="ad-shell">
+        <%- include('partials/lateral', {user, pantalla: '/admin', area: 'Administración', inicio: '#resumen'}) %>
+        <main class="ad-main">
+            <div id="a-vista" class="ad-contenido"><p class="a-vacio">Cargando…</p></div>
+        </main>
+    </div>
+    <div class="ad-tip" id="ad-tip" role="tooltip" hidden></div>
+    <script src="/js/comun.js"></script>
+    <script src="/js/panel/comun.js"></script>
+    <script src="/js/admin/comun.js"></script>
+    <script src="/js/admin/menu.js"></script>
+    <script src="/js/admin/combos.js"></script>
+    <script src="/js/admin/eventos.js"></script>
+    <script src="/js/admin/empleados.js"></script>
+    <script src="/js/admin/historial.js"></script>
+    <script src="/js/admin/principal.js"></script>
+</body>
+</html>

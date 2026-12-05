@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocina · Snacks &amp; More</title>
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="/css/panel.css" rel="stylesheet">
+</head>
+<body class="ad ad-cocina kds">
+    <div class="ad-shell">
+        <%- include('partials/lateral', {user, pantalla: '/cocina', area: 'Cocina', inicio: '#comandas'}) %>
+        <main class="ad-main kds-main">
+        <div class="kds-aviso-zona" id="c-alertas" hidden aria-live="assertive"></div>
+
+        <section id="v-comandas" aria-labelledby="t-comandas">
+            <h1 class="kds-oculto" id="t-comandas">Comandas</h1>
+            <div id="c-lista" aria-live="polite"></div>
+        </section>
+
+        <section id="v-eventos" hidden aria-labelledby="t-eventos">
+            <h1 class="kds-oculto" id="t-eventos">Eventos</h1>
+            <div class="tc-lista" id="ev-lista"></div>
+        </section>
+
+        <section id="v-historial" hidden aria-labelledby="t-historial">
+            <h1 class="kds-oculto" id="t-historial">Historial</h1>
+            <div class="ad-filtros">
+                <div class="ad-filtros-fila">
+                    <div class="c-hist-fecha">
+                        <button type="button" class="a-btn icono" id="c-dia-ant" aria-label="Día anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                        <input type="date" class="ad-campo" id="c-fecha" aria-label="Fecha del historial">
+                        <button type="button" class="a-btn icono" id="c-dia-sig" aria-label="Día siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                    </div>
+                    <div class="ad-presets" id="c-hist-chips"></div>
+                    <input type="search" class="ad-campo ad-buscar" id="c-hist-buscar" aria-label="Buscar en el historial">
+                </div>
+            </div>
+            <div class="tc-lista" id="c-hist-lista"></div>
+        </section>
+        </main>
+    </div>
+    <script src="/js/comun.js"></script>
+    <script src="/js/panel/comun.js"></script>
+    <script src="/js/cocina/eventos.js"></script>
+    <script src="/js/cocina/principal.js"></script>
+</body>
+</html>

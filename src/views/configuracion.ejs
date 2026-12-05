@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snacks - Configuración inicial</title>
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="/css/panel.css" rel="stylesheet">
+</head>
+<body>
+    <main class="p-centro">
+        <form class="p-tarjeta p-config" action="/configuracion-inicial" method="post" id="f-config" novalidate data-sesion>
+            <div class="k-placa"><img src="/img/logo.png" alt="Snacks & More"></div>
+            <ol class="p-pasos" aria-label="Configuración inicial">
+                <li class="actual"><b>1</b>Paso 1</li>
+                
+            </ol>
+            <h1>Bienvenido a Snacks & More</h1>
+            <p class="p-nota">Crea la cuenta del administrador.</p>
+            <% if (errores.length) { %>
+                <div class="k-alerta" role="alert"><% errores.forEach(function (e) { %><p><%= e %></p><% }) %></div>
+            <% } %>
+            <div>
+                <label for="nombre" class="k-etiqueta">Nombre</label>
+                <input type="text" class="k-campo" id="nombre" name="nombre" maxlength="100" autocomplete="name" value="<%= datos.nombre || '' %>" required autofocus/>
+            </div>
+            <div>
+                <label for="usuario" class="k-etiqueta">Usuario para iniciar sesión</label>
+                <input type="text" class="k-campo" id="usuario" name="usuario" maxlength="30" autocomplete="username" autocapitalize="none" spellcheck="false" value="<%= datos.usuario || '' %>" required/>
+            </div>
+            <div class="p-fila2">
+                <div>
+                    <label for="password" class="k-etiqueta">Contraseña</label>
+                    <input type="password" class="k-campo" id="password" name="password" minlength="6" maxlength="72" autocomplete="new-password" required/>
+                </div>
+                <div>
+                    <label for="confirma" class="k-etiqueta">Confirmar</label>
+                    <input type="password" class="k-campo" id="confirma" name="confirma" minlength="6" maxlength="72" autocomplete="new-password" required/>
+                </div>
+            </div>
+            <small class="p-ayuda">Mínimo 6 caracteres.</small>
+            <button class="k-btn k-btn-rojo k-btn-grande" type="submit">Crear cuenta y continuar</button>
+        </form>
+    </main>
+    <script src="/js/paginas.js"></script>
+</body>
+</html>

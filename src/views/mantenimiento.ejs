@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snacks - Mantenimiento</title>
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="/css/panel.css" rel="stylesheet">
+</head>
+<body class="ad">
+    <div class="ad-shell">
+        <%- include('partials/lateral', {user, pantalla: '/mantenimiento', area: 'Mantenimiento', inicio: '#pendientes'}) %>
+        <main class="ad-main">
+            <div class="ad-contenido">
+                <div class="a-cab">
+                    <div><h2 id="m-titulo">Pendientes</h2><p id="m-sub"></p></div>
+                </div>
+                <div class="tc-lista" id="m-vista"><p class="tc-vacio">Cargando…</p></div>
+            </div>
+        </main>
+    </div>
+    <script src="/js/comun.js"></script>
+    <script src="/js/panel/comun.js"></script>
+    <script src="/js/mantenimiento/principal.js"></script>
+</body>
+</html>

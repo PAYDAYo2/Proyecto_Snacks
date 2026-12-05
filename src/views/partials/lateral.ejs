@@ -1,0 +1,35 @@
+<%# Menu lateral del personal: barra de iconos que se despliega al pasar el puntero; cada pantalla pinta sus items con Lateral.pintar() %>
+<%
+  const ROL_TXT = {admin: 'Administrador', cajero: 'Caja', cocina: 'Cocina', mantenimiento: 'Mantenimiento'}
+  const ini = String(user.nombre || '?').trim().split(/\s+/).slice(0, 2).map(x => x[0] || '').join('').toUpperCase()
+  const PANTALLAS = [['/admin', 'Administración', 'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M16 4v4M10 10v4M18 16v4'], ['/caja', 'Caja', 'M3 7h18v10H3zM9.5 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M6 10v4M18 10v4'], ['/cocina', 'Cocina', 'M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.5.7-2.5 1.5-3.5.3 1.5 1 2.2 2 2.5-.5-2.5-.5-5 .5-7.5zM7 21h10'], ['/mantenimiento', 'Mantenimiento', 'M14.5 4.5a4 4 0 0 0 5 5L10 19a2.1 2.1 0 0 1-3-3z']]
+%>
+<header class="ad-topbar">
+    <button type="button" class="ad-hamb" id="ad-abrir-menu" aria-label="Abrir menú" aria-controls="ad-side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <span class="ad-topbar-titulo"><%= area %></span>
+</header>
+<div class="ad-side-fondo" id="ad-side-fondo" hidden></div>
+<aside class="ad-side" id="ad-side">
+    <div class="ad-side-cab">
+        <a class="ad-marca" href="<%= typeof inicio === 'undefined' ? '#' : inicio %>">
+            <span class="ad-logo"><img src="/img/logo.png" alt=""></span>
+            <span class="ad-marca-txt"><strong>Snacks &amp; More</strong><small><%= area %></small></span>
+        </a>
+    </div>
+    <nav class="ad-nav" id="ad-nav" aria-label="Secciones"></nav>
+    <div class="ad-side-pie">
+        <% if (user.rol === 'admin') { %>
+        <p class="ad-grupo">Pantallas</p>
+        <nav class="ad-nav" aria-label="Pantallas">
+            <% for (const [ruta, txt, d] of PANTALLAS) { %>
+            <a class="ad-item<%= pantalla === ruta ? ' actual' : '' %>" href="<%= ruta %>" title="<%= txt %>"<%- pantalla === ruta ? ' aria-current="page"' : '' %>><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="<%= d %>"/></svg><span class="ad-txt"><%= txt %></span></a>
+            <% } %>
+        </nav>
+        <% } %>
+        <div class="ad-yo">
+            <% if (user.foto) { %><img class="p-avatar rol-<%= user.rol %>" src="/img/personal/<%= encodeURIComponent(user.foto) %>" alt="" title="<%= user.nombre %>" data-ini="<%= ini %>"><% } else { %><span class="p-avatar rol-<%= user.rol %>" title="<%= user.nombre %>" aria-hidden="true"><%= ini %></span><% } %>
+            <span class="p-yo-txt"><strong><%= user.nombre %></strong><small><%= ROL_TXT[user.rol] %></small></span>
+            <a class="ad-salir" href="/logout" title="Cerrar sesión" aria-label="Cerrar sesión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"/></svg></a>
+        </div>
+    </div>
+</aside>

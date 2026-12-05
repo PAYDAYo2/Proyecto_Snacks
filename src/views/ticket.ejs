@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket <%= r.folio %> - Snacks & More</title>
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body class="t-pagina">
+    <main class="t-wrap">
+        <article class="t-ticket" id="ticket">
+            <header class="t-cab">
+                <img src="/img/logo.png" alt="Snacks & More" class="t-logo">
+                <h1>Snacks &amp; More</h1>
+                <p>Ticket de renta de salón</p>
+            </header>
+            <p class="t-folio"><%= r.folio %></p>
+            <% if (r.estado === 'cancelada') { %><p class="t-cancelada">RESERVACIÓN CANCELADA</p><% } %>
+
+            <dl class="t-datos">
+                <div><dt>Cliente</dt><dd><%= r.cliente %></dd></div>
+                <% if (r.telefono) { %><div><dt>Teléfono</dt><dd><%= r.telefono %></dd></div><% } %>
+                <div><dt>Fecha</dt><dd class="t-cap"><%= fechaLarga %></dd></div>
+                <div><dt>Horario</dt><dd><%= r.inicio %> a <%= r.fin %> h</dd></div>
+                <% if (r.espacio) { %>
+                <div><dt>Espacio</dt><dd><%= r.espacio %></dd></div>
+                <div><dt>Invitados</dt><dd><%= r.invitados %></dd></div>
+                <% } %>
+                <div><dt>Modalidad</dt><dd><%= modalidadTxt %></dd></div>
+                <% if (r.direccion) { %><div><dt>Entrega en</dt><dd><%= r.direccion %></dd></div><% } %>
+            </dl>
+
+            <table class="t-desglose">
+                <tbody>
+                <% if (r.modalidad === 'sin_alimentos') { %>
+                    <tr><td>Cuota de espacio</td><td><%= dinero(r.cuota_espacio) %></td></tr>
+                <% } else if (r.modalidad === 'con_alimentos') { %>
+                    <tr><td><%= r.paquete || 'Paquete' %><small>Incluye el uso del salón</small>
+                        <% if (r.comanda && r.comanda.items.length) { %>
+                        <small>Contenido (cantidades fijas, no ilimitado):</small>
+                        <ul class="t-paquete"><% r.comanda.items.forEach(function (i) { %><li><b><%= i.cantidad %> ×</b> <%= i.descripcion %></li><% }) %></ul>
+                        <% } %></td><td><%= dinero(r.precio_paquete) %></td></tr>
+                <% } %>
+                <% r.inflables.forEach(function (i) { %>
+                    <tr><td>Inflable: <%= i.nombre %></td><td><%= dinero(i.precio) %></td></tr>
+                <% }) %>
+                <% if (r.deposito > 0) { %>
+                    <tr class="t-sub"><td><strong>Total del servicio</strong></td><td><strong><%= dinero(r.total - r.deposito) %></strong></td></tr>
+                    <tr><td>Depósito en garantía (reembolsable)<small>Se reembolsa al entregar sin daños, por la misma forma de pago. Puede aplicarse una multa por daños o faltantes.</small></td><td><%= dinero(r.deposito) %></td></tr>
+                <% } %>
+                </tbody>
+                <tfoot><tr><td><%= r.deposito > 0 ? 'TOTAL PAGADO (servicio + depósito)' : 'TOTAL' %></td><td><%= dinero(r.total) %></td></tr></tfoot>
+            </table>
+            <div class="t-pago">
+                <p>Pago: <strong><%= pagoTxt %></strong></p>
+                <% if (r.pago_info) { %><p><%= r.pago_info %></p><% } %>
+                <% if (r.monto_recibido !== null) { %><p>Recibido: <strong><%= dinero(r.monto_recibido) %></strong> · Cambio: <strong><%= dinero(r.cambio || 0) %></strong></p><% } %>
+                <% if (r.pago_referencia) { %><p>Referencia: <strong><%= r.pago_referencia %></strong></p><% } %>
+            </div>
+            <% if (r.estado === 'finalizada' && r.deposito > 0) { %>
+            <div class="t-pago">
+                <p>Entregado por el cliente: <strong><%= r.devuelto %></strong></p>
+                <% if (r.penalizacion > 0) { %><p>Multa: <strong>- <%= dinero(r.penalizacion) %></strong> (<%= r.penalizacion_motivo %>)</p><% } %>
+                <p>Reembolso del depósito: <strong><%= dinero(r.reembolso || 0) %></strong></p>
+            </div>
+            <% } else if (r.estado === 'en_curso') { %>
+            <p class="t-notas">En renta desde <%= r.entregado %>. Pendiente de devolución<%= r.deposito > 0 ? ' y reembolso del depósito' : '' %>.</p>
+            <% } %>
+            <% if (r.notas) { %><p class="t-notas">Notas: <%= r.notas %></p><% } %>
+
+            <% if (aviso) { %>
+            <section class="t-aviso" role="note">
+                <strong>AVISO IMPORTANTE</strong>
+                <p><%= aviso %></p>
+            </section>
+            <% } %>
+
+            <footer class="t-pie">
+                <p>Atendió: <%= r.atendido_por %></p>
+                <p>Emitido: <%= r.emitido %></p>
+                <p class="t-gracias">¡Gracias por su preferencia!</p>
+            </footer>
+        </article>
+        <div class="t-acciones">
+            <button type="button" class="k-btn k-btn-rojo" data-imprimir>Imprimir ticket</button>
+            <a class="k-btn k-btn-fantasma" href="/caja/reservaciones/<%= r.id %>/comprobante.pdf" target="_blank" rel="noopener">Comprobante de pago (PDF)</a>
+            <% if (r.estado === 'finalizada' && r.deposito > 0) { %><a class="k-btn k-btn-fantasma" href="/caja/reservaciones/<%= r.id %>/devolucion.pdf" target="_blank" rel="noopener">Comprobante de devolución (PDF)</a><% } %>
+            <a class="k-btn k-btn-fantasma" href="/caja">Volver a caja</a>
+        </div>
+    </main>
+    <script src="/js/paginas.js"></script>
+</body>
+</html>
